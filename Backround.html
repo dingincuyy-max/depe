@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wife on sight</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      /* gradasi merah -> hitam -> ungu */
+      background: linear-gradient(135deg, red, black, rgb(255, 255, 255));
+      background-size: 400% 400%;
+      animation: bgShift 12s ease infinite;
+
+      /* supaya konten di tengah */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @keyframes bgShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    img {
+      max-width: 500px;  /* bisa disesuaikan */
+      border-radius: 7px; /* opsional, bikin rounded */
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5); /* efek bayangan */
+    }
+  </style>
+</head>
+<body>
+  <!-- Ganti src dengan gambar kamu -->
+  <img src="e:\DP\Lillith omaygat.gif" alt="Logo di tengah" />
+</body>
+</html>

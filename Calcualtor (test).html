@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calculator</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --muted: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071028 0%, #001123 100%);color:#fff}
+    .calc{width:350px;max-width:95vw;background:linear-gradient(180deg,var(--card),#071022);border-radius:14px;padding:18px;box-shadow:0 8px 30px rgba(2,6,23,0.6);}
+    .screen{background:var(--glass);padding:14px;border-radius:10px;display:flex;flex-direction:column;gap:8px;min-height:86px}
+    .top-row{display:flex;justify-content:space-between;align-items:center}
+    .title{font-size:14px;color:var(--muted)}
+    .history-toggle{font-size:13px;background:transparent;border:1px solid rgba(255,255,255,0.06);padding:6px 8px;border-radius:8px;cursor:pointer;color:var(--muted)}
+    .display{font-size:28px;line-height:1.1;word-break:break-all;text-align:right}
+    .sub{font-size:13px;color:rgba(255,255,255,0.5);text-align:right}
+    .pad{margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    button.key{padding:18px;border-radius:10px;border:0;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+    button.operation{background:linear-gradient(180deg,var(--accent),#5b21b6);box-shadow:0 6px 14px rgba(124,58,237,0.24)}
+    button.func{background:rgba(255,255,255,0.03)}
+    button.wide{grid-column:span 2}
+    .history{margin-top:12px;max-height:160px;overflow:auto;padding:8px;background:rgba(255,255,255,0.02);border-radius:8px;font-size:13px}
+    .hist-item{padding:6px;border-bottom:1px dashed rgba(255,255,255,0.03);display:flex;justify-content:space-between}
+    .hist-expr{opacity:0.8}
+    .hint{margin-top:8px;font-size:12px;color:rgba(255,255,255,0.45)}
+    @media (max-width:420px){.calc{padding:12px}.display{font-size:24px}.key{padding:14px}}
+  </style>
+</head>
+<body>
+  <div class="calc" role="application" aria-label="Kalkulator">
+    <div class="screen">
+      <div class="top-row">
+        <div class="title">Kalkulator</div>
+        <button class="history-toggle" id="toggleHistory">Tampilkan Riwayat</button>
+      </div>
+      <div class="display" id="display">0</div>
+      <div class="sub" id="sub">Masukkan angka atau tekan tombol</div>
+    </div>
+
+    <div class="pad" id="pad">
+      <button class="key func" data-action="clear">C</button>
+      <button class="key func" data-action="back">⌫</button>
+      <button class="key func" data-action="percent">%</button>
+      <button class="key operation" data-value="/">÷</button>
+
+      <button class="key" data-value="7">7</button>
+      <button class="key" data-value="8">8</button>
+      <button class="key" data-value="9">9</button>
+      <button class="key operation" data-value="*">×</button>
+
+      <button class="key" data-value="4">4</button>
+      <button class="key" data-value="5">5</button>
+      <button class="key" data-value="6">6</button>
+      <button class="key operation" data-value="-">−</button>
+
+      <button class="key" data-value="1">1</button>
+      <button class="key" data-value="2">2</button>
+      <button class="key" data-value="3">3</button>
+      <button class="key operation" data-value="+">+</button>
+
+      <button class="key" data-value="0">0</button>
+      <button class="key" data-value=".">.</button>
+      <button class="key wide operation" data-action="equals">=</button>
+    </div>
+
+    <div class="history" id="history" style="display:none"></div>
+    <div class="hint">Petunjuk: gunakan keyboard untuk mengetik. Enter = =, Esc = bersihkan, Backspace = hapus.</div>
+  </div>
+
+  <script>
+    (function(){
+      const display = document.getElementById('display');
+      const sub = document.getElementById('sub');
+      const pad = document.getElementById('pad');
+      const historyEl = document.getElementById('history');
+      const toggle = document.getElementById('toggleHistory');
+
+      let expr = '';
+      let history = [];
+
+      function render(){
+        display.textContent = expr || '0';
+        sub.textContent = expr ? '' : 'Masukkan angka atau tekan tombol';
+      }
+
+      function sanitize(input){
+        // hanya izinkan angka, operator, titik, spasi, dan tanda kurung
+        if(!/^[0-9+\-*/().%\s]*$/.test(input)) throw new Error('Ekspresi mengandung karakter tidak valid');
+        return input;
+      }
+
+      function percentify(e){
+        // ubah angka% menjadi (angka/100)
+        return e.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+      }
+
+      function safeEval(input){
+        input = sanitize(input);
+        input = percentify(input);
+        // jangan izinkan dua operator berurutan kecuali untuk minus setelah operator
+        if(/[*\/+\-]{2,}/.test(input.replace(/\s+/g,''))) { /* allow negative numbers like 5*-3 is fine */ }
+        // gunakan Function untuk evaluasi (lebih aman daripada eval ketika kita sanitasi input)
+        try{
+          // eslint-disable-next-line no-new-func
+          const fn = new Function('return (' + input + ')');
+          const res = fn();
+          if(typeof res === 'number' && isFinite(res)) return res;
+          throw new Error('Hasil bukan angka');
+        }catch(e){
+          throw new Error('Ekspresi tidak valid');
+        }
+      }
+
+      function pushHistory(e, r){
+        history.unshift({expr:e, res:r});
+        if(history.length>30) history.pop();
+        renderHistory();
+      }
+
+      function renderHistory(){
+        historyEl.innerHTML = history.map(h => `
+          <div class="hist-item">
+            <div class="hist-expr">${escapeHtml(h.expr)}</div>
+            <div class="hist-res">${h.res}</div>
+          </div>
+        `).join('');
+      }
+
+      function escapeHtml(str){
+        return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      }
+
+      pad.addEventListener('click', e=>{
+        const btn = e.target.closest('button');
+        if(!btn) return;
+        const v = btn.getAttribute('data-value');
+        const act = btn.getAttribute('data-action');
+        if(v) { expr += v; render(); }
+        else if(act){
+          if(act === 'clear'){ expr = ''; render(); }
+          else if(act === 'back'){ expr = expr.slice(0,-1); render(); }
+          else if(act === 'percent'){ expr += '%'; render(); }
+          else if(act === 'equals'){
+            try{
+              const result = safeEval(expr || '0');
+              pushHistory(expr||'0', result);
+              expr = String(result);
+              render();
+            }catch(err){
+              alert(err.message);
+            }
+          }
+        }
+      });
+
+      // keyboard support
+      window.addEventListener('keydown', e=>{
+        if(e.key === 'Enter'){
+          e.preventDefault();
+          try{
+            const result = safeEval(expr || '0');
+            pushHistory(expr||'0', result);
+            expr = String(result);
+            render();
+          }catch(err){ alert(err.message); }
+        } else if(e.key === 'Escape'){
+          expr = '';
+          render();
+        } else if(e.key === 'Backspace'){
+          expr = expr.slice(0,-1);
+          render();
+        } else {
+          // allow digits and operators
+          const allowed = '0123456789+-*/().% ';
+          if(allowed.includes(e.key)){
+            expr += e.key;
+            render();
+          }
+        }
+      });
+
+      toggle.addEventListener('click', ()=>{
+        if(historyEl.style.display === 'none'){
+          historyEl.style.display = 'block';
+          toggle.textContent = 'Sembunyikan Riwayat';
+        } else {
+          historyEl.style.display = 'none';
+          toggle.textContent = 'Tampilkan Riwayat';
+        }
+      });
+
+      // initial
+      render();
+    })();
+  </script>
+</body>
+</html>

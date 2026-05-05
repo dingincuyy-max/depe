@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hitung Nilai Siswa</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(135deg, red, black, purple);
+      background-size: 400% 400%;
+      animation: bgShift 12s ease infinite;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    img {
+      max-width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+      margin-bottom: 20px;
+    }
+
+    .box {
+      text-align: center;
+      background: rgba(0,0,0,0.4);
+      padding: 20px 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.2);
+      width: 280px;
+    }
+
+    input {
+      width: 90%;
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      margin-top: 8px;
+      text-align: center;
+      outline: none;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      background: crimson;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: darkred;
+    }
+
+    .hasil {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <img src="e:\DP\Lillith omaygat.gif" alt="Logo di tengah" />
+
+  <div class="box">
+    <h3>Hitung Nilai Siswa</h3>
+    <input type="text" id="nilaiInput" placeholder="contoh: 85,90,78">
+    <button id="hitungBtn">Hitung</button>
+    <div class="hasil" id="output"></div>
+  </div>
+
+  <!-- file JS eksternal kamu -->
+  <script src="Array4.js"></script>
+</body>
+</html>

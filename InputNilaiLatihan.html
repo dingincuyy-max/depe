@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+    }
+    h2 {
+        color: #333;
+    }
+    input[type="number"] {
+        padding: 5px;
+        margin-right: 10px;
+    }
+    button {
+        padding: 5px 10px;
+    }
+    #output {
+        margin-top: 20px;
+        font-weight: bold;
+    }
+</style>
+<head>
+<title>Program Kategori Nilai</title>
+</head>
+
+<body>
+   <h2>Program Penentuan Kategori Nilai</h2>
+
+   <form id="Nama Makanan">
+            NAMA MAKANAN: <input type="Name" id="Nama" required>
+            
+        </form>
+    <br>
+        <form id="Harga">
+        HARGA: <input type="Name" id="Harga" required>
+        <h3>Hasil:</h3>
+</form>
+<button type="submit">SIMPAN</button>
+<div id="output"></div>
+
+        <script>
+    document.querySelector("button").addEventListener("click", function() {
+        let namaMakanan = document.getElementById("Nama Makanan").nilai.value;
+        let harga = parseFloat(document.getElementById("Harga").nilai.value);
+    //untuk menampilkan hasil dalam tabel
+        let output = document.getElementById("output");
+        output.innerHTML = `<table border="1" cellpadding="5">
+                            <tr>
+                                <th>Nama Makanan</th>
+                                <th>Harga</th>
+                            </tr>
+                            <tr>
+                                <td>${namaMakanan}</td>
+                                <td>${harga.toFixed(2)}</td>
+                            </tr>
+                            </table>`;
+    });
+
+        </script>
+    </body>
+</html>
+

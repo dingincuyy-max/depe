@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login</title>
+  <style>
+    :root{
+      --red:#71209d;
+      --deep-red:#c12727;
+      --black:#0b0b0b;
+      --blue:#0b3dff;
+      --glass: rgba(255,255,255,0.04);
+      --accent: rgba(255,255,255,0.06);
+      --radius:14px;
+      --fw: 600;
+    }
+
+    /* Reset-ish */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color: #eee;
+      background: linear-gradient(135deg, var(--red) 0%, var(--black) 50%, var(--blue) 100%);
+      /* slow animated shift */
+      background-size: 400% 400%;
+      animation: bgShift 12s ease infinite;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    @keyframes bgShift{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    .container{
+      width:100%;
+      max-width:420px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.18));
+      border-radius: var(--radius);
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      backdrop-filter: blur(6px) saturate(120%);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:12px;margin-bottom:16px
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background: conic-gradient(from 120deg, var(--red), var(--black), var(--blue));
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff
+    }
+    h1{font-size:20px;margin:0}
+    p.lead{margin:6px 0 18px;color:rgba(255,255,255,0.85);font-size:13px}
+
+    form{display:grid;gap:12px}
+
+    label{font-size:12px;color:rgba(255,255,255,0.8);display:block;margin-bottom:6px}
+    .field{
+      display:flex;align-items:center;background:var(--glass);border-radius:10px;padding:10px 12px;border:1px solid rgba(255,255,255,0.03);
+      transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+    }
+    .field:focus-within{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,0.5);border-color:rgba(255,255,255,0.08)}
+
+    input[type="email"], input[type="password"]{
+      background:transparent;border:0;outline:0;color:inherit;font-size:14px;width:100%
+    }
+
+    .actions{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+    .checkbox{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.8)}
+
+    .btn{
+      appearance:none;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;
+      background: linear-gradient(90deg,var(--deep-red),var(--red));
+      color:white;box-shadow:0 8px 24px rgba(197,40,40,0.28);transition:transform .12s ease, filter .12s ease;
+    }
+    .btn:hover{transform:translateY(-3px);filter:brightness(1.02)}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);box-shadow:none;padding:8px 12px}
+
+    .small{font-size:13px;color:rgba(255,255,255,0.78)}
+
+    .divider{height:1px;background:linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);margin:14px 0;border-radius:2px}
+
+    .or{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,0.78)}
+
+    .hint{font-size:12px;color:rgba(255,255,255,0.65)}
+
+    /* eye icon button */
+    .eye{background:transparent;border:0;color:rgba(255,255,255,0.7);cursor:pointer;padding:6px;border-radius:8px}
+    .eye:active{transform:scale(.98)}
+
+    /* responsive */
+    @media (max-width:420px){
+      .container{padding:20px;margin:0 8px}
+      .logo{width:48px;height:48px}
+    }
+  </style>
+</head>
+<body>
+  <main class="container" role="main" aria-labelledby="loginTitle">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">LB</div>
+      <div>
+        <h1 id="loginTitle">Selamat Datang</h1>
+        <p class="lead">Masuk untuk melanjutkan ke aplikasi anda</p>
+      </div>
+    </div>
+
+    <form id="loginForm" autocomplete="on">
+      <div>
+        <label for="email">Email</label>
+        <div class="field">
+          <input id="email" name="email" type="email" placeholder="Masukin email ny jump boat" required />
+        </div>
+      </div>
+
+      <div>
+        <label for="password">Kata Sandi</label>
+        <div class="field">
+          <input id="password" name="password" type="password" placeholder="Masukkan kata sandi" required minlength="6" />
+          <button type="button" class="eye" aria-label="Tampilkan kata sandi" id="togglePwd">👁️</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <label class="checkbox"><input type="checkbox" name="remember" /> Ingat saya</label>
+        <a href="#" class="small hint">Lupa kata sandi?</a>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn" type="submit">Masuk</button>
+        <button type="button" class="btn secondary" id="demo">Demo</button>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="small hint">Belum punya akun?</div>
+        <a href="#" class="small" style="color:rgba(255,255,255,0.95);text-decoration:none;font-weight:700">Daftar</a>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const toggle = document.getElementById('togglePwd');
+    const pwd = document.getElementById('password');
+    toggle.addEventListener('click', ()=>{
+      const shown = pwd.type === 'text';
+      pwd.type = shown ? 'password' : 'text';
+      toggle.setAttribute('aria-pressed', String(!shown));
+      toggle.textContent = shown ? '👁️' : '🙈';
+    });
+
+    // Basic client-side demo behavior
+    document.getElementById('loginForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const em = document.getElementById('email').value.trim();
+      const pw = pwd.value.trim();
+      if(!em || !pw){
+        alert('Lengkapi email dan kata sandi.');
+        return;
+      }
+      // Simulate successful login (replace with real request)
+      alert('Berhasil masuk sebagai ' + em + '\n(Ini simulasi — tambahkan backend Anda)');
+    });

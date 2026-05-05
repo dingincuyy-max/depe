@@ -1,0 +1,198 @@
+<!-- <html>
+<head><title>Latihan form</title></head>
+
+<body>
+    gunakan tabel full height dan widht untuk memusatkan konten
+     <table border="0" width="100%" height="100%">
+        <tr>
+            <td align="center" valign="middle">
+    Seperti ini
+<form>
+
+    <p><label> Username:</label>
+    <input type="text" name="username" placeholder="Masukkan Username"/>
+    </p>
+    <p><label> Password:</label>
+    <input type="password" name="password" placeholder="Masukkan"/>
+    </p>
+    <p><input type="radio" name = "gender" id="pria"> <label>Laki-Laki</label></p>
+        <p><input type="radio" name = "gender" id="wanita"> <label>Perempuan</label></p>
+
+    
+    </label> 
+    <p><label><input type="checkbox" name="Remember"/>Ingat Kata Sandi</label></p> 
+    <p><input type="submit" name = submit value="Login"/></p>
+    
+</form>
+</body>
+
+
+</html>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan Form</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #2b0000, #a80000, #000000);
+      color: #fff;
+    }
+    table {
+      width: 100%;
+      height: 100%;
+    }
+    form {
+      background: rgba(0,0,0,0.7);
+      padding: 20px;
+      border-radius: 8px;
+      width: 300px;   
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: 80%;
+      padding: 8px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+      background: #111;
+      color: #fff;
+    }
+    input[type="submit"] {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #b30000;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    input[type="submit"]:hover {
+      background: #800000;
+    }
+    label {
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <table>
+    <tr>
+      <td align="center" valign="middle">
+        <form>
+          <p>
+            <label>Username:</label><br>
+            <input type="text" name="username" placeholder="Masukkan Username" />
+          </p>
+          <p>
+            <label>Password:</label><br>
+            <input type="password" name="password" placeholder="Masukkan Password" />
+          </p>
+          <p>
+            <input type="radio" name="gender" id="pria" />
+            <label for="pria">Laki-Laki</label><br>
+            <input type="radio" name="gender" id="wanita" />
+            <label for="wanita">Perempuan</label>
+          </p>
+          <p>
+            <label><input type="checkbox" name="remember" /> Ingat Kata Sandi</label>
+          </p>
+          <p>
+            <input type="submit" value="Login" />
+          </p>
+        </form>
+      </td>
+    </tr>
+  </table>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan Form</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #fff;
+
+      background: linear-gradient(135deg, #2b0000, #44007b, #000000, #001144);
+      background-size: 400% 400%;
+      animation: bgShift 12s ease infinite;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes bgShift {
+      0%   { background-position: 0% 25%; }
+      50%  { background-position: 50% 25%; }
+      100% { background-position: 0% 25%; }
+    }
+
+    form {
+      background: rgba(0,0,0,0.7);
+      padding: 20px;
+      border-radius: 8px;
+      width: 300px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 80%;
+      padding: 8px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 5px;
+      background: #111;
+      color: #fff;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background:  #6e1a94;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background: #5e0086;
+    }
+
+    label {
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <form>
+    <p>
+      <label>Username:</label><br>
+      <input type="text" name="username" placeholder="Masukkan Username" />
+    </p>
+    <p>
+      <label>Password:</label><br>
+      <input type="password" name="password" placeholder="Masukkan Password" />
+    </p>
+    <p>
+      <label><input type="checkbox" name="remember" /> Ingat Kata Sandi</label>
+    </p>
+    <p>
+      <input type="submit" value="Login" />
+    </p>
+  </form>
+</body>
+</html>

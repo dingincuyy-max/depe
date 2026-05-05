@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Laporan Inventaris</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        table { width: 80%; border-collapse: collapse; margin: auto; }
+        th, td { border: 1px solid black; padding: 8px; text-align: center; }
+        th { background-color: #6a5454; }
+    </style>
+</head>
+<body>
+
+<h1 align="center">Laporan Inventaris</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nama Barang</th>
+            <th>Stok</th>
+            <th>Harga Satuan</th>
+            <th>Total Nilai</th>
+            <th>Status Stok</th>
+        </tr>
+    </thead>
+    <tbody id="tabel"></tbody>
+</table>
+
+<h2>Analisis Tambahan</h2>
+<tr>
+<p id="totalAset"></p>
+<p id="rataRata"></p>
+<p id="nilaiMaks"></p>
+<p id="nilaiMin"></p>
+</tr>
+
+<script>
+
+var inventaris = [
+    { nama: "Earphone", stok: 15, harga: 75000 },
+    { nama: "Powerbank", stok: 8, harga: 150000 },
+    { nama: "Charger", stok: 0, harga: 50000 },
+    { nama: "Bluetooth Speaker", stok: 4, harga: 200000 }
+];
+function cekStatus(stok) {
+    if (stok === 0) {
+        return "Habis";
+    } else if (stok <= 10) {
+        return "Menipis";
+    } else {
+        return "Aman";
+    }
+}
+function tampilkanTabel() {
+
+    var bodyTabel = document.getElementById("tabel");
+
+    for (var i = 0; i < inventaris.length; i++) {
+
+        var item = inventaris[i];
+        var total = item.stok * item.harga;
+
+        var baris = "<tr>" +
+                    "<td>" + item.nama + "</td>" +
+                    "<td>" + item.stok + "</td>" +
+                    "<td>Rp " + item.harga + "</td>" +
+                    "<td>Rp " + total + "</td>" +
+                    "<td>" + cekStatus(item.stok) + "</td>" +
+                    "</tr>";
+        bodyTabel.innerHTML += baris;
+    }
+}
+function analisis() {
+
+    var totalAset = 0;
+    var nilaiBarang = [];
+    for (var i = 0; i < inventaris.length; i++) {
+        var nilai = inventaris[i].stok * inventaris[i].harga;
+        totalAset += nilai;
+        nilaiBarang.push(nilai);
+    }
+    var nilaiMaks = nilaiBarang[0];
+    var nilaiMin = nilaiBarang[0];
+    for (var j = 1; j < nilaiBarang.length; j++) {
+        if (nilaiBarang[j] > nilaiMaks) {
+            nilaiMaks = nilaiBarang[j];
+        }
+        if (nilaiBarang[j] < nilaiMin) {
+            nilaiMin = nilaiBarang[j];
+        }
+    }
+    var rataRata = totalAset / inventaris.length;
+    document.getElementById("totalAset").innerHTML = "Total Aset Gudang: Rp " + totalAset;
+    document.getElementById("rataRata").innerHTML = "Rata-rata Nilai Barang: Rp " + rataRata;
+    document.getElementById("nilaiMaks").innerHTML = "Nilai Barang Terbesar: Rp " + nilaiMaks;
+    document.getElementById("nilaiMin").innerHTML = "Nilai Barang Terkecil: Rp " + nilaiMin;
+}
+tampilkanTabel();
+analisis();
+
+</script>
+
+</body>
+</html>

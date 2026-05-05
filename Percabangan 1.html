@@ -1,0 +1,218 @@
+<!-- <!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Program Kategori Nilai</title>
+    </head>
+    <body>
+        <h2>Program Penentuan Kategori Nilai</h2>
+
+        <form id="formNilai">
+            Masukan Nilai: <input type="number" id="nilai" required>
+            <button type="submit">Cek</button>
+        </form>
+
+        <h3>Hasil:</h3>
+        <div id="output"></div>
+
+        <script>
+            document.getElementById("formNilai").addEventListener("submit", function(event) {
+                event.preventDefault(); 
+
+                let nilai = parseInt(document.getElementById("nilai").value);
+                let output = "";
+
+                if (nilai >= 90) {
+                    output += "Kategori: A (Sangat Baik)<br>";
+                } else if (nilai >= 75) {
+                    output += "Kategori: B (Baik)<br>";
+                } else if (nilai >= 60) {
+                    output += "kategori: C (Cukup)<br>";
+                } else {
+                    output += "Kategori: D (Kurang)<br>";
+                }
+
+                let grade;
+                switch (true) {
+                    case (nilai >= 90):
+                        grade = "A";
+                        break;
+                    case (nilai >= 75):
+                        grade = "B";
+                        break;
+                    case (nilai >= 60):
+                        grade = "C";
+                        break;
+                    default:grade
+                    grade = "D";
+                }
+                output += "Grade berdasarkan switch= " + grade + "<br>";
+
+                let status = (nilai >= 75) ? "Lulus" : "Tidak Lulus";
+                output += "Status kelulusan: " + status;
+
+
+                document.getElementById("output").innerHTML = output;
+            });
+        </script>
+    </body>
+</html> -->
+
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Program Kategori Nilai</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #89f7fe, #66a6ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: url("Shiroko.gif");
+            background-size: cover;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: scale(1.02);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input[type="number"] {
+            padding: 10px;
+            width: 80%;
+            border-radius: 10px;
+            border: 1px solid #aaa;
+            outline: none;
+            margin-bottom: 15px;
+            font-size: 16px;
+            background: rgba(255,255,255,0.8); /* biar teks tetap jelas */
+        }
+
+        button {
+            background: #66a6ff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #4b8cff;
+        }
+
+        #output {
+            margin-top: 20px;
+            font-size: 16px;
+            font-family: "Times New Roman", serif;
+            font-weight: bold;
+            color: #222;
+            background: rgba(249, 249, 249, 0.8);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+            opacity: 0;
+        }
+
+        .show {
+            animation: fadeSlide 0.8s ease forwards;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Program Penentuan Kategori Nilai</h2>
+
+        <form id="formNilai">
+            <input type="number" id="nilai" placeholder="Masukkan Nilai" required><br>
+            <button type="submit">Cek</button>
+        </form>
+
+        <h3>Hasil:</h3>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById("formNilai");
+        const nilaiInput = document.getElementById("nilai");
+        const outputDiv = document.getElementById("output");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault(); 
+
+            let nilai = parseInt(nilaiInput.value);
+            let output = "";
+
+            if (nilai >= 90) {
+                output += "Kategori: A (Sangat Baik)<br>";
+            } else if (nilai >= 75) {
+                output += "Kategori: B (Baik)<br>";
+            } else if (nilai >= 60) {
+                output += "Kategori: C (Cukup)<br>";
+            } else {
+                output += "Kategori: D (Kurang)<br>";
+            }
+
+            let grade;
+            switch (true) {
+                case (nilai >= 90):
+                    grade = "A";
+                    break;
+                case (nilai >= 75):
+                    grade = "B";
+                    break;
+                case (nilai >= 60):
+                    grade = "C";
+                    break;
+                default:
+                    grade = "D";
+            }
+            output += "Grade berdasarkan switch = " + grade + "<br>";
+
+            let status = (nilai >= 75) ? "Lulus" : "Tidak Lulus";
+            output += "Status kelulusan: " + status;
+
+            outputDiv.innerHTML = output;
+
+            // reset animasi biar bisa muncul setiap kali submit
+            outputDiv.classList.remove("show");
+            void outputDiv.offsetWidth;
+            outputDiv.classList.add("show");
+        });
+
+        // kalau cursor keluar dari input → hasil direset
+        nilaiInput.addEventListener("blur", function() {
+            outputDiv.innerHTML = "";
+            outputDiv.classList.remove("show");
+        });
+    </script>
+</body>
+</html>

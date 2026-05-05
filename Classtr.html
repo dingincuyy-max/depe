@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <script>
+        class siswa {
+            AsalSMP = "SMK Telkom Makassar";
+            constructor(nama_siswa) {
+                console.log('inisialisasi data ${nama_siswa}');
+                this.nama_siswa = nama_siswa;
+            };
+            Menyapa() {
+               document.write(`Hai! ${this.nama_siswa}`);
+            }
+        }
+        let siswa1 = new siswa('Burhan');
+        siswa1.Menyapa();
+    
+    </script>
+</body>
+</html>

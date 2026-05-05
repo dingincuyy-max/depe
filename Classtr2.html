@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+    <script>
+        class siswa {
+            AsalSMP = "SMK Telkom Makassar";
+            constructor(nama_siswa) {
+                console.log('inisialisasi data ${nama_siswa}');
+                this.nama_siswa = nama_siswa;
+            };
+            Menyapa() {
+               document.write(`Hai! ${this.nama_siswa}<br>`);
+            }
+            dataSekolah() {
+                document.write(`${this.nama_siswa} dari ${this.AsalSMP}`);
+            }
+        }
+        let siswa1 = new siswa(`Burhan`);
+        siswa1.Menyapa();
+        let siswa2 = new siswa(`Faisal`);
+        let siswa3 = new siswa(`Ambabromo`);
+        siswa2.Menyapa();
+        siswa3.dataSekolah();
+    </script>
+</body>
+</html>  

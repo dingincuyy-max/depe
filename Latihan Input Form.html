@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Ambalabu</title>
+    </head>
+    <body>
+    <input type="text" id="nama" placeholder="Masukkan Nama">
+    <button id="Tampil">Tampilkan</button>
+    <p id="Hasil"></p>
+
+    <script>
+    document.getElementById("Tampil").addEventListener("click", () => {
+    document.getElementById("Hasil").innerText = 
+    "Halo, " + document.getElementById("nama").value + "!";
+    });
+    </script>
+    </body>
+    </html>
